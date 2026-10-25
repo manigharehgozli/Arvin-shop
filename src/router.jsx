@@ -13,10 +13,11 @@ import Profile from "./pages/Profile";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import { ThemeProvider } from "./context/ThemeContext";
 
 const router = createBrowserRouter([
   {
-    element: <App />,
+    element: <ThemeProvider><App /></ThemeProvider>,
     children: [
       { path: "/", element: <HomePage /> },
       { path: "/shop", element: <Shop /> },

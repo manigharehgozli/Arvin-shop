@@ -44,7 +44,7 @@ function MobileMenu({ open, setOpen }) {
         className="fixed top-0 right-0 z-20 h-full w-1/2 rounded-l-3xl bg-stone-300 px-2 dark:bg-gray-600"
       >
         <div className="flex justify-between">
-          <button onClick={() => setOpen(!open)} className="p-5">
+          <button onClick={() => setOpen(false)} className="p-5">
             <IoClose className="h-auto w-6 cursor-pointer md:w-8 dark:text-stone-100" />
           </button>
           <div className="flex items-center justify-between gap-4 p-2">

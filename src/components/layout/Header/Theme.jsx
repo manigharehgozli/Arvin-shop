@@ -1,16 +1,8 @@
-import { useEffect, useState } from 'react'
 import { AiOutlineMoon } from 'react-icons/ai'
 import { MdOutlineWbSunny } from 'react-icons/md'
-
+import { useThemeContext } from '../../../context/ThemeContext'
 function Theme() {
-  const [toggleTheme, setToggleTheme] = useState(() => {
-    return localStorage.getItem('theme') === 'dark'
-  })
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', toggleTheme)
-    localStorage.setItem('theme', toggleTheme ? 'dark' : 'light')
-  }, [toggleTheme])
+  const { toggleTheme, setToggleTheme } = useThemeContext()
 
   return (
     <button
