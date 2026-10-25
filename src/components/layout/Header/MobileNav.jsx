@@ -1,12 +1,23 @@
 import { IoIosMenu } from 'react-icons/io'
 import { Link } from 'react-router-dom'
+import Logo from './Logo'
+import Language from './Language'
+import Theme from './Theme'
+import Search from './Search'
+import Shopping from './Shopping'
+import Account from './Account'
 
 function MobileNav() {
   return (
-    <nav className="flex lg:hidden">
-      <div>
-        <IoIosMenu className="h-auto w-6 md:w-8 dark:text-stone-100" />
+    <nav className="relative flex w-full items-center justify-between lg:hidden">
+      <div className="absolute left-1/2 -translate-x-1/2">
+        <Logo />
       </div>
+
+      <div className="flex items-center justify-end gap-4">
+        <Search />
+      </div>
+
       <div className="hidden">
         <Link
           to="/shop"
@@ -32,6 +43,14 @@ function MobileNav() {
         >
           About
         </Link>
+      </div>
+
+      <div className="flex items-center justify-between gap-4">
+        <Shopping />
+
+        <Account />
+
+        <IoIosMenu className="h-auto w-6 md:w-8 dark:text-stone-100" />
       </div>
     </nav>
   )

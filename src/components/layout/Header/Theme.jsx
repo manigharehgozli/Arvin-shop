@@ -16,9 +16,10 @@ function Theme() {
     <button
       aria-label="Toggle theme"
       onClick={() => setToggleTheme(!toggleTheme)}
+      className='cursor-pointer'
     >
       {toggleTheme ? (
-        <MdOutlineWbSunny className="h-auto w-5 md:w-7 text-stone-100" />
+        <MdOutlineWbSunny className="h-auto w-5 text-stone-100 md:w-7" />
       ) : (
         <AiOutlineMoon className="h-auto w-5 md:w-7" />
       )}
