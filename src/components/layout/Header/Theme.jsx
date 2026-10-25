@@ -9,7 +9,7 @@ function Theme() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', toggleTheme)
-    localStorage.setItem('theme', setToggleTheme ? 'dark' : 'light')
+    localStorage.setItem('theme', toggleTheme ? 'dark' : 'light')
   }, [toggleTheme])
 
   return (
