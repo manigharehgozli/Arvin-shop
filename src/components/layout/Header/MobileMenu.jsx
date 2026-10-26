@@ -41,7 +41,7 @@ function MobileMenu({ open, setOpen }) {
           duration: 0.4,
           ease: 'easeInOut',
         }}
-        className="fixed top-0 right-0 z-20 h-full w-1/2 rounded-l-3xl bg-stone-300 px-2 dark:bg-gray-600"
+        className="fixed top-0 right-0 z-20 h-full w-1/2 rounded-l-3xl bg-stone-300 px-2 dark:bg-zinc-700"
       >
         <div className="flex justify-between">
           <button onClick={() => setOpen(false)} className="p-5">

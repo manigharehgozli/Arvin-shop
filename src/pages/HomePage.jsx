@@ -1,7 +1,7 @@
-function HomePage() {
-  return <div className="h-100 bg-stone-100  dark:bg-gray-500">
+import Hero from '../components/layout/Home/Hero'
 
-  </div>
+function HomePage() {
+  return <Hero />
 }
 
 export default HomePage
