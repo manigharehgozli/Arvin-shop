@@ -33,3 +33,9 @@
 
   --font-body: "Manrope", sans-serif;
 }
+
+@layer base {
+  html {
+    scrollbar-width: thin;
+  }
+}
