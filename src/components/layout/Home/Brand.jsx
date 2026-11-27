@@ -26,7 +26,7 @@ function Brand() {
                   className="min-h-40 animate-pulse rounded-2xl bg-stone-300 lg:aspect-square lg:min-h-0 dark:bg-zinc-800"
                 />
               ))
-            : data.brands.map((brand) => {
+            : data?.brands?.map((brand) => {
                 const slug = brand.name.toLowerCase()
 
                 return (
@@ -36,9 +36,10 @@ function Brand() {
                     className="group relative min-h-40 overflow-hidden rounded-2xl bg-stone-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-900 lg:aspect-square lg:min-h-0 dark:bg-zinc-800 dark:focus-visible:outline-zinc-50"
                   >
                     <img
-                      src={`/images/brands/${slug}.jpg`}
-                      alt=""
+                      src={brand.image}
+                      alt={brand.name}
                       className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
                     />
 
                     <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 via-black/30 to-transparent px-3 pt-10 pb-3 sm:px-4 sm:pb-4 lg:px-5 lg:pb-5">

@@ -1,15 +1,16 @@
 import { useRef } from 'react'
-import { LuChevronLeft, LuChevronRight } from 'react-icons/lu'
-import { useStoreData } from '../../hooks/useStoreData'
 import ProductCard from './ProductCard'
+import ProductCarouselControls from './ProductCarouselControls'
 
-function ProductCarousel() {
+function ProductCarousel({
+  isLoading,
+  isError,
+  error,
+  brands,
+  product_images,
+  products,
+}) {
   const scrollRef = useRef(null)
-  const { isLoading, isError, data, error } = useStoreData()
-
-  function scroll(direction) {
-    scrollRef.current?.scrollBy({ left: direction * 300, behavior: 'smooth' })
-  }
 
   if (isLoading)
     return (
@@ -23,32 +24,24 @@ function ProductCarousel() {
       </div>
     )
 
-  if (isError) return <p className="bg-stone-100 px-8 py-5 dark:bg-zinc-800">{error.message}</p>
-
-  const { products, product_images, brands } = data
-
-  const latestProducts = [...products]
-    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
-    .slice(0, 15)
+  if (isError)
+    return (
+      <p className="bg-stone-100 px-8 py-5 dark:bg-zinc-800">{error.message}</p>
+    )
 
   return (
-    <div className="relative bg-stone-100 py-5 dark:bg-zinc-800">
-      <button
-        type="button"
-        aria-label="Previous products"
-        onClick={() => scroll(-1)}
-        className="absolute top-1/2 left-3 z-20 hidden size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-stone-800 shadow-md transition hover:bg-white md:grid dark:bg-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-600"
-      >
-        <LuChevronLeft className="size-5" />
-      </button>
+    <div className="relative bg-stone-100 py-5 [--card-w:10rem] sm:[--card-w:12rem] md:[--card-w:13rem] lg:[--card-w:15rem] dark:bg-zinc-800">
+      <ProductCarouselControls direction="prev" scrollRef={scrollRef} />
 
       <div
         ref={scrollRef}
-        className="flex snap-x snap-mandatory scroll-pl-8 gap-4 overflow-x-auto px-8 py-2 [scrollbar-color:#71717a_transparent] [scrollbar-width:thin]"
+        className="flex snap-x snap-mandatory scroll-pl-8 gap-4 overflow-x-auto px-8 py-2 [scrollbar-color:#71717a_transparent] scrollbar:thin"
       >
-        {latestProducts.map((product) => {
+        {products.map((product) => {
           const brandName = brands.find((b) => b.id === product.brand_id)?.name
-          const image = product_images.find((img) => img.product_id === product.id)
+          const image = product_images.find(
+            (img) => img.product_id === product.id,
+          )
 
           return (
             <div key={product.id} className="shrink-0 snap-start">
@@ -64,13 +57,7 @@ function ProductCarousel() {
         })}
       </div>
 
-      <button
-        type="button"
-        aria-label="Next products"
-        onClick={() => scroll(1)}
-className="absolute top-[32%] left-3 z-20 hidden size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-stone-800 shadow-md transition hover:bg-white md:grid dark:bg-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-600"      >
-        <LuChevronRight className="size-5" />
-      </button>
+      <ProductCarouselControls direction="next" scrollRef={scrollRef} />
     </div>
   )
 }
