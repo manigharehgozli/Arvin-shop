@@ -17,7 +17,7 @@ function ProductCard({ brandName, name, image, price, discount_percentage }) {
         </div>
 
         <div className="px-1 pt-2">
-          <h4 className="line-clamp-2 min-h-[2lh] text-xs leading-snug font-semibold sm:text-sm lg:text-base">
+<h4 className="line-clamp-2 text-xs leading-snug font-semibold sm:text-sm lg:text-base">
             {name}
           </h4>
           <p className="mt-0.5 truncate text-[11px] font-medium tracking-wide text-stone-500 uppercase sm:text-xs dark:text-zinc-400">

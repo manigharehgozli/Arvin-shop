@@ -68,8 +68,7 @@ function ProductCarousel() {
         type="button"
         aria-label="Next products"
         onClick={() => scroll(1)}
-        className="absolute top-1/2 right-3 z-20 hidden size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-stone-800 shadow-md transition hover:bg-white md:grid dark:bg-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-600"
-      >
+className="absolute top-[32%] left-3 z-20 hidden size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/90 text-stone-800 shadow-md transition hover:bg-white md:grid dark:bg-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-600"      >
         <LuChevronRight className="size-5" />
       </button>
     </div>

@@ -41,7 +41,7 @@ function Brand() {
                       className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
 
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3 pt-10 pb-3 sm:px-4 sm:pb-4 lg:px-5 lg:pb-5">
+                    <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 via-black/30 to-transparent px-3 pt-10 pb-3 sm:px-4 sm:pb-4 lg:px-5 lg:pb-5">
                       <h3 className="text-lg leading-tight font-bold text-white sm:text-2xl lg:text-3xl">
                         {brand.name}
                       </h3>

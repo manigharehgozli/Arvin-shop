@@ -20,7 +20,7 @@ function ProductPrice({ price, discount_percentage }) {
           <span className="order-1 text-xs text-stone-500 line-through lg:order-2 dark:text-zinc-400">
             {fmt.format(originalPrice)}
           </span>
-          <span className="order-2 rounded-md bg-orange-100 px-1.5 py-0.5 text-xs font-medium  dark:bg-orange-950 dark:text-orange-400 lg:order-1">
+<span className="order-2 rounded-md bg-orange-100 px-1.5 py-0.5 text-xs font-medium text-orange-700 lg:order-1 dark:bg-orange-950 dark:text-orange-400">
             -{discount_percentage}%
           </span>
         </div>
