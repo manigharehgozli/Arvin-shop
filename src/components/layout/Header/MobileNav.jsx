@@ -12,26 +12,33 @@ function MobileNav() {
 
   return (
     <div className="lg:hidden">
-      <nav className="relative flex w-full items-center justify-between">
-        <div className="absolute left-1/2 -translate-x-1/2">
-          <Logo />
-        </div>
-
-        <div>
+      <nav
+        aria-label="Main"
+        className="grid w-full grid-cols-3 items-center"
+      >
+        <div className="justify-self-start">
           <Search />
         </div>
 
-        <div className="flex items-center justify-between gap-4">
+        <div className="justify-self-center">
+          <Logo />
+        </div>
+
+        <div className="flex items-center justify-self-end">
           <Shopping />
-
           <Account />
-
-          <button onClick={() => setOpen(!open)}>
-            <IoIosMenu className="h-auto w-6 cursor-pointer md:w-8 dark:text-stone-100" />
+          <button
+            type="button"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+            className="grid size-10 cursor-pointer place-items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900 dark:focus-visible:outline-zinc-50"
+          >
+            <IoIosMenu className="size-6" aria-hidden="true" />
           </button>
         </div>
       </nav>
-      
+
       <AnimatePresence>
         {open && <MobileMenu open={open} setOpen={setOpen} />}
       </AnimatePresence>

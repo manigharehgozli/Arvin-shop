@@ -32,7 +32,7 @@ function Category() {
             : categories.map((category) => (
                 <Link
                   key={category.id}
-                  to={`/shop?category=${category.slug}`}
+                  to={`/shop?category=${(category.name).toLowerCase()}`}
                   className="group flex flex-col rounded-3xl border-2 border-transparent bg-white p-1.5 text-stone-900 shadow-sm transition-colors duration-300 hover:border-stone-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-900 lg:rounded-4xl lg:p-2 dark:bg-zinc-800 dark:text-zinc-50 dark:hover:border-zinc-500 dark:focus-visible:outline-zinc-50"
                 >
                   <div className="aspect-square overflow-hidden rounded-2xl bg-stone-100 lg:rounded-3xl dark:bg-zinc-800">
