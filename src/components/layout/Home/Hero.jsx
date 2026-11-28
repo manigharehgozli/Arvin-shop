@@ -23,7 +23,7 @@ function Hero() {
         </Link>
       </div>
       <img
-        src="/images/hero-model.png"
+        src="https://gqycwsjrllcvhklbjwaf.supabase.co/storage/v1/object/public/banners/hero-model.png"
         alt="Model wearing the latest streetwear collection"
         className="w-60 shrink-0 self-end sm:w-64 lg:w-auto lg:max-w-xl"
       />

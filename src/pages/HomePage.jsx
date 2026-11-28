@@ -1,5 +1,6 @@
 import Banner from '../components/layout/Home/Banner'
-import Brand from '../components/layout/Home/Brand'
+import Brands from '../components/layout/Home/Brands'
+import BrandStory from '../components/layout/Home/BrandStory'
 import Hero from '../components/layout/Home/Hero'
 import ProductSection from '../features/ProductSection'
 
@@ -7,20 +8,29 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <Brand />
-      <ProductSection title="New Arrivals" type="latest" />
+      <Brands />
+      <ProductSection title="JUST DROPPED" type="latest" to="/shop?sort=new" />
       <Banner
-        src="/images/English-Banner.jpg"
+        src="https://gqycwsjrllcvhklbjwaf.supabase.co/storage/v1/object/public/banners/English-Banner.jpg"
         alt="Shop the new collection"
         to="/shop?new"
       />
-      <ProductSection title="Best Sellers" type="bestSales" />
+      <BrandStory />
+      <ProductSection
+        title="BEST SELLERS"
+        type="bestSales"
+        to="/shop?sort=sales"
+      />
       <Banner
-        src="/images/English-Sale-Banner.jpg"
+        src="https://gqycwsjrllcvhklbjwaf.supabase.co/storage/v1/object/public/banners/English-Sale-Banner.jpg"
         alt="ُShop the products on sale"
         to="/shop?sale"
       />
-      <ProductSection title="Top Rated" type="topRated" />
+      <ProductSection
+        title="TOP RATED"
+        type="topRated"
+        to="/shop?sort=rating"
+      />
     </>
   )
 }

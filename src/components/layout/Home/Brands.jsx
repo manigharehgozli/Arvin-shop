@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useStoreData } from '../../../hooks/useStoreData'
 
-function Brand() {
+function Brands() {
   const { isLoading, isError, data, error } = useStoreData()
 
   return (
@@ -56,4 +56,4 @@ function Brand() {
   )
 }
 
-export default Brand
+export default Brands

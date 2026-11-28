@@ -12,8 +12,7 @@ function Banner({ to = '/shop', src, alt }) {
           alt={alt}
           loading="lazy"
           decoding="async"
-            className="w-full object-cover lg:aspect-21/9"
-
+          className="w-full object-cover lg:aspect-21/9"
         />
       </Link>
     </section>
