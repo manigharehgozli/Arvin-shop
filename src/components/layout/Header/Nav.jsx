@@ -20,13 +20,13 @@ function Nav() {
       className="hidden w-full grid-cols-3 items-center lg:grid"
     >
       <ul className="flex items-center gap-8">
-        {links.map((l) => (
-          <li key={l.to}>
+        {links.map((link) => (
+          <li key={link.to}>
             <Link
-              to={l.to}
+              to={link.to}
               className="transition-colors duration-200 hover:text-orange-500 focus-visible:text-orange-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-900 dark:focus-visible:outline-zinc-50"
             >
-              {l.label}
+              {link.label}
             </Link>
           </li>
         ))}

@@ -1,6 +1,7 @@
 import { LuArrowUpRight } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import { useStoreData } from '../../../hooks/useStoreData'
+import Skeleton from '../../ui/Skeleton'
 
 function Category() {
   const { isLoading, isError, data, error } = useStoreData()
@@ -26,13 +27,20 @@ function Category() {
             ? Array.from({ length: 4 }, (_, i) => (
                 <div
                   key={i}
-                  className="aspect-square animate-pulse rounded-3xl bg-stone-300 sm:aspect-4/5 dark:bg-zinc-800"
-                />
+                  className="flex flex-col rounded-3xl border-2 border-transparent bg-white p-1.5 shadow-sm lg:rounded-4xl lg:p-2 dark:bg-zinc-800"
+                >
+                  <Skeleton className="aspect-square rounded-2xl lg:rounded-3xl" />
+
+                  <div className="flex items-center justify-between gap-2 px-2 py-3 lg:px-3 lg:py-4">
+                    <Skeleton className="h-5 w-2/3 rounded-md lg:h-6" />
+                    <Skeleton className="size-8 shrink-0 rounded-full" />
+                  </div>
+                </div>
               ))
             : categories.map((category) => (
                 <Link
                   key={category.id}
-                  to={`/shop?category=${(category.name).toLowerCase()}`}
+                  to={`/shop?category=${encodeURIComponent(category.name.toLowerCase())}`}
                   className="group flex flex-col rounded-3xl border-2 border-transparent bg-white p-1.5 text-stone-900 shadow-sm transition-colors duration-300 hover:border-stone-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-900 lg:rounded-4xl lg:p-2 dark:bg-zinc-800 dark:text-zinc-50 dark:hover:border-zinc-500 dark:focus-visible:outline-zinc-50"
                 >
                   <div className="aspect-square overflow-hidden rounded-2xl bg-stone-100 lg:rounded-3xl dark:bg-zinc-800">

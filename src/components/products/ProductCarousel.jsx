@@ -16,10 +16,9 @@ function ProductCarousel({
     return (
       <div className="flex gap-4 overflow-hidden bg-stone-100 px-8 py-7 dark:bg-zinc-800">
         {Array.from({ length: 5 }, (_, i) => (
-          <div
-            key={i}
-            className="h-72 w-40 shrink-0 animate-pulse rounded-3xl bg-stone-200 sm:h-80 sm:w-48 md:w-52 lg:h-95 lg:w-60 lg:rounded-4xl dark:bg-zinc-700"
-          />
+          <div key={i} className="shrink-0">
+            <ProductCard isLoading />
+          </div>
         ))}
       </div>
     )
