@@ -3,13 +3,10 @@ import Logo from './Logo'
 import Search from './Search'
 import Shopping from './Shopping'
 import Account from './Account'
-import { useState } from 'react'
 import MobileMenu from './MobileMenu'
 import { AnimatePresence } from 'motion/react'
 
-function MobileNav() {
-  const [open, setOpen] = useState(false)
-
+function MobileNav({ open, setOpen }) {
   return (
     <div className="lg:hidden">
       <nav

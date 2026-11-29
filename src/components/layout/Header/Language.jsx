@@ -22,12 +22,17 @@ function Language() {
     function handleEscape(e) {
       if (e.key === 'Escape') setIsOpen(false)
     }
+    function handleScroll() {
+      setIsOpen(false)
+    }
 
     document.addEventListener('mousedown', handleClickOutside)
     document.addEventListener('keydown', handleEscape)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
       document.removeEventListener('keydown', handleEscape)
+      window.removeEventListener('scroll', handleScroll)
     }
   }, [isOpen])
 
