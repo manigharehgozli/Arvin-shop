@@ -10,10 +10,11 @@ function ProductCard({
   image,
   price,
   discount_percentage,
+  className = 'w-44 min-[400px]:w-48 sm:w-52 md:w-56 lg:w-60',
 }) {
   return (
     <div
-      className={`relative h-full w-44 rounded-3xl border-2 border-transparent transition-colors duration-300 min-[400px]:w-48 sm:w-52 md:w-56 lg:w-60 lg:rounded-4xl ${
+      className={`relative h-full rounded-3xl border-2 border-transparent transition-colors duration-300 lg:rounded-4xl ${className} ${
         isLoading ? '' : 'hover:border-stone-400 dark:hover:border-zinc-500'
       }`}
     >
@@ -41,9 +42,8 @@ function ProductCard({
         <div className="px-1 pt-2">
           {isLoading ? (
             <>
-              <Skeleton className="h-3.5 w-full rounded-md sm:h-4 lg:h-5" />
-              <Skeleton className="mt-1 h-3.5 w-3/5 rounded-md sm:h-4 lg:h-5" />
-              <Skeleton className="mt-1.5 h-3 w-1/3 rounded-md" />
+              <Skeleton className="h-4 w-4/5 rounded-md sm:h-5 lg:h-5.5" />
+              <Skeleton className="mt-0.5 h-4 w-2/5 rounded-md" />
             </>
           ) : (
             <>

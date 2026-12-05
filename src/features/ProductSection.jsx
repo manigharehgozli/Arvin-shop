@@ -5,7 +5,6 @@ import { useStoreData } from '../hooks/useStoreData'
 
 function ProductSection({ title, type, to = '/shop' }) {
   const { isLoading, isError, data, error } = useStoreData()
-
   const products = data ? (getProductSelectors(data.products)[type] ?? []) : []
 
   return (
