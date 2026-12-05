@@ -1,7 +1,5 @@
 import ProductCollection from '../components/layout/Shop/ProductCollection'
-import ProductCount from '../components/layout/Shop/ProductCount'
 import ProductFilters from '../components/layout/Shop/ProductFilters'
-import ProductSort from '../components/layout/Shop/ProductSort'
 
 function Shop() {
   return (
@@ -12,9 +10,7 @@ function Shop() {
         </aside>
 
         <main className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-4">
-            <ProductCount />
-            <ProductSort />
+          <div className="flex items-center justify-end">
           </div>
 
           <ProductCollection />
