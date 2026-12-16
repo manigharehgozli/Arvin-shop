@@ -10,11 +10,11 @@ function HomePage() {
     <>
       <Hero />
       <Category />
-      <ProductSection title="JUST DROPPED" type="latest" to="/shop?sort=new" />
+      <ProductSection title="JUST DROPPED" type="latest" to="/shop?sort=newest" />
       <Banner
         src="https://gqycwsjrllcvhklbjwaf.supabase.co/storage/v1/object/public/banners/English-Banner.jpg"
         alt="Shop the new collection"
-        to="/shop?new"
+        to="/shop?sort=newest"
       />
       <Brands />
       <ProductSection

@@ -1,9 +1,20 @@
+import ProductCollection from '../components/layout/Shop/ProductCollection'
+import ProductFilters from '../components/layout/Shop/ProductFilters'
+
 function Shop() {
-    return (
-        <div>
-            
-        </div>
-    )
+  return (
+    <div className="min-h-screen bg-stone-100 px-2 dark:bg-zinc-800">
+      <div className="mx-auto flex max-w-360 flex-col gap-8 p-4 md:p-8 lg:flex-row lg:items-start">
+        <aside className="w-full shrink-0 lg:w-72">
+          <ProductFilters />
+        </aside>
+
+        <main className="min-w-0 flex-1">
+          <ProductCollection />
+        </main>
+      </div>
+    </div>
+  )
 }
 
 export default Shop
