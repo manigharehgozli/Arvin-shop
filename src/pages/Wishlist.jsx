@@ -1,6 +1,6 @@
 function Wishlist() {
     return (
-        <div>
+        <div>Wishlist
             
         </div>
     )

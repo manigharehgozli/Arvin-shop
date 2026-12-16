@@ -28,7 +28,7 @@ function Header() {
       transition={{ duration: 0.3, ease: 'easeInOut' }}
       className="sticky top-0 z-40 bg-transparent px-2"
     >
-      <div className="rounded-b-2xl bg-stone-300 px-2 py-3 text-stone-900 lg:px-12 lg:py-4 dark:bg-zinc-700 dark:text-zinc-50">
+      <div className="rounded-b-2xl border-x border-b border-stone-200 bg-white px-2 py-3 text-stone-900 shadow-sm lg:px-12 lg:py-4 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50">
         <Nav />
         <MobileNav open={menuOpen} setOpen={setMenuOpen} />
       </div>
