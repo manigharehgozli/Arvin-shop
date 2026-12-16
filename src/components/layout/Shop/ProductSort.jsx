@@ -43,10 +43,14 @@ function ProductSort() {
     }
   }, [isOpen])
 
-  function handleSelect(value) {
-    setSearchParams({ sort: value })
-    setIsOpen(false)
-  }
+function handleSelect(value) {
+  setSearchParams((prev) => {
+    prev.set('sort', value)
+    prev.delete('page')
+    return prev
+  })
+  setIsOpen(false)
+}
 
   return (
     <div ref={ref} className="relative">

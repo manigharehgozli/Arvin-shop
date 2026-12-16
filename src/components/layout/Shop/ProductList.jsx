@@ -11,7 +11,7 @@ function ProductList({
   if (isLoading)
     return (
       <div className="relative w-full py-6">
-        <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:mx-0 sm:gap-6 xl:grid-cols-3">
           {Array.from({ length: 6 }, (_, i) => (
             <div key={i} className="min-w-0">
               <ProductCard isLoading className="w-full" />
@@ -27,8 +27,8 @@ function ProductList({
     )
 
   return (
-    <div className="relative w-fullpy-6 ">
-      <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-3">
+    <div className="relative w-full py-6">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:mx-0 sm:gap-6 xl:grid-cols-3">
         {products.map((product) => {
           const brandName = brands.find((b) => b.id === product.brand_id)?.name
           const image = product_images.find(
@@ -44,6 +44,9 @@ function ProductList({
                 image={image?.main_photo}
                 price={product.price}
                 discount_percentage={product.discount_percentage}
+                average_rating={product.average_rating}
+                sales_count={product.sales_count}
+                created_at={product.created_at}
               />
             </div>
           )
